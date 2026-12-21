@@ -4,6 +4,8 @@
 
 Репозиторий: https://github.com/Elizavetaist12/Wordmaster
 
+Pull Request: https://github.com/Elizavetaist12/Wordmaster/pull/1
+
 Образ: https://hub.docker.com/r/elizavetamishutina/wordmaster
 
 ## Запуск опубликованного образа
