@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Мой словарь — WordMaster{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <p class="eyebrow">Мои записи</p>
+  <h1>Личный словарь</h1>
+  <p class="lead">Список английских слов и их переводов.</p>
+</div>
+{% if request.args.get('added') == '1' %}
+  <div class="notice success">Слово успешно добавлено в словарь.</div>
+{% endif %}
+{% if words %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>№</th><th>Английское слово</th><th>Перевод</th></tr></thead>
+      <tbody>
+      {% for word in words %}
+        <tr><td>{{ loop.index }}</td><td class="english">{{ word.english }}</td><td>{{ word.translation }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h2>Словарь пока пуст</h2>
+    <p>Добавьте первое английское слово, чтобы начать формировать личный словарь.</p>
+    <a class="button" href="{{ url_for('add_word') }}">Добавить первое слово</a>
+  </div>
+{% endif %}
+{% endblock %}
