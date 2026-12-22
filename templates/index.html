@@ -1,17 +1,19 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WordMaster</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <main>
-    <h1>WordMaster</h1>
-    <p class="description">Помощник по изучению иностранных слов: персональный словарь и интервальное повторение.</p>
-    <p class="version">Версия {{ version }}</p>
-    <p class="status">Разработка продолжается</p>
-  </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Главная — WordMaster{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Персональный помощник</p>
+  <h1>Учите английские слова с WordMaster</h1>
+  <p class="lead">Добавляйте новые слова, храните переводы в личном словаре и постепенно расширяйте свой запас английской лексики.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('add_word') }}">Добавить слово</a>
+    <a class="button secondary" href="{{ url_for('words') }}">Открыть словарь</a>
+  </div>
+  <p class="version">Версия {{ version }} · Разработка продолжается</p>
+</section>
+<section class="feature-grid">
+  <article class="feature"><span>01</span><h2>Добавление</h2><p>Сохраняйте английское слово и его русский перевод.</p></article>
+  <article class="feature"><span>02</span><h2>Словарь</h2><p>Просматривайте все добавленные записи в одном месте.</p></article>
+  <article class="feature"><span>03</span><h2>Проверка данных</h2><p>Система не принимает записи с незаполненными полями.</p></article>
+</section>
+{% endblock %}
