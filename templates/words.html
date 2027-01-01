@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Мой словарь — WordMaster{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+  <div>
+    <h1 class="page-title">Мой словарь</h1>
+    <p class="page-subtitle">Всего слов: <strong>{{ words|length }}</strong></p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('add_word') }}"><span aria-hidden="true">＋</span> Добавить слово</a>
+</div>
+{% if request.args.get('added') == '1' %}
+  <div class="alert alert-success d-flex gap-2 align-items-center" role="status"><span aria-hidden="true">✓</span> <span>Слово успешно добавлено в словарь. <a class="alert-link" href="{{ url_for('notifications') }}">Уведомления</a></span></div>
+{% endif %}
+{% if words %}
+<section class="card dictionary-card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th scope="col" class="number">№</th><th scope="col">Английское слово</th><th scope="col">Перевод</th></tr></thead>
+      <tbody>
+      {% for word in words %}
+        <tr><td class="text-secondary">{{ loop.index }}</td><td class="word-text">{{ word.english }}</td><td>{{ word.translation }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% else %}
+<section class="card empty-card text-center">
+  <div class="card-body">
+    <div class="empty-illustration mx-auto" aria-hidden="true"><span>Aa</span><span class="empty-plus">+</span></div>
+    <h2 class="h4 mt-4">Словарь пока пуст</h2>
+    <p class="text-secondary mb-4">Добавь первое английское слово и его перевод.</p>
+    <a class="btn btn-primary px-4" href="{{ url_for('add_word') }}">Добавить первое слово</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

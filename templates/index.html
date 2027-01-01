@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Главная — WordMaster{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="page-title">Твой личный словарь</h1>
+  <p class="page-subtitle">Сохраняй новые английские слова и их переводы в одном месте.</p>
+</div>
+<section class="hero card border-0 mb-4">
+  <div class="hero-content">
+    <div class="hero-label">Слов в словаре</div>
+    <div class="hero-count">{{ total }}</div>
+    <p class="hero-copy">{% if total %}Продолжай пополнять свой словарный запас.{% else %}Начни с первого слова, которое хочешь запомнить.{% endif %}</p>
+    <a class="btn btn-light fw-semibold px-4" href="{{ url_for('add_word') }}">Добавить слово <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="language-card back">RU</div><div class="language-card front">EN</div></div>
+</section>
+<div class="row g-3">
+  <div class="col-md-6">
+    <section class="card action-card h-100">
+      <div class="card-body">
+        <span class="feature-icon" aria-hidden="true">Aa</span>
+        <h2 class="h5 mt-3 mb-2">Мой словарь</h2>
+        <p class="text-secondary">Все сохранённые английские слова и русские переводы.</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('words') }}">Открыть словарь</a>
+      </div>
+    </section>
+  </div>
+  <div class="col-md-6">
+    <section class="card action-card h-100">
+      <div class="card-body">
+        <span class="feature-icon mint" aria-hidden="true">＋</span>
+        <h2 class="h5 mt-3 mb-2">Новая запись</h2>
+        <p class="text-secondary">Добавь слово и перевод. Оба поля обязательны.</p>
+        <a class="btn btn-outline-primary" href="{{ url_for('add_word') }}">Перейти к форме</a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
