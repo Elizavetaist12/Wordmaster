@@ -1,7 +1,7 @@
 name: Publish Docker image
 on:
   push:
-    branches: [lab2]
+    branches: [lab3]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,4 +21,13 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: elizavetamishutina/wordmaster:0.0.2
+          tags: elizavetamishutina/wordmaster:0.0.3
+      - name: Verify published image and persistence
+        run: |
+          docker logout
+          docker compose pull
+          docker compose up -d
+          python3 tests/test_persistence.py
+      - name: Stop test services
+        if: always()
+        run: docker compose down

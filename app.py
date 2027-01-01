@@ -1,37 +1,46 @@
-import json
 import os
-from pathlib import Path
 
+import psycopg
+from psycopg.rows import dict_row
 from flask import Flask, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 
-DATA_DIR = Path(os.environ.get("WORDMASTER_DATA_DIR", "data"))
-DATA_FILE = DATA_DIR / "words.json"
+
+def connect_db():
+    return psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row)
+
+
+def init_db():
+    """Создаёт пустую схему при первом запуске, не удаляя существующие записи."""
+    with connect_db() as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS words (
+                id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                english VARCHAR(100) NOT NULL CHECK (btrim(english) <> ''),
+                translation VARCHAR(200) NOT NULL CHECK (btrim(translation) <> '')
+            )
+        """)
 
 
 def load_words():
-    """Загружает словарь из JSON. Если файла ещё нет, возвращает пустой список."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if not DATA_FILE.exists():
-        DATA_FILE.write_text("[]", encoding="utf-8")
-    try:
-        return json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError):
-        return []
+    with connect_db() as conn:
+        return conn.execute(
+            "SELECT id, english, translation FROM words ORDER BY id"
+        ).fetchall()
 
 
-def save_words(words):
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    DATA_FILE.write_text(
-        json.dumps(words, ensure_ascii=False, indent=2),
-        encoding="utf-8"
-    )
+def save_word(english, translation):
+    with connect_db() as conn:
+        conn.execute(
+            "INSERT INTO words (english, translation) VALUES (%s, %s)",
+            (english, translation)
+        )
 
 
 @app.get("/")
 def index():
-    return render_template("index.html", version="0.0.2")
+    return render_template("index.html", version="0.0.3")
 
 
 @app.get("/words")
@@ -50,14 +59,13 @@ def add_word():
                 "access_denied",
                 reason="Нельзя добавить запись: заполните оба поля — английское слово и перевод."
             ))
+        if len(english) > 100 or len(translation) > 200:
+            return redirect(url_for(
+                "access_denied",
+                reason="Слишком длинная запись: не более 100 символов для слова и 200 для перевода."
+            ))
 
-        current_words = load_words()
-        current_words.append({
-            "id": max((word.get("id", 0) for word in current_words), default=0) + 1,
-            "english": english,
-            "translation": translation
-        })
-        save_words(current_words)
+        save_word(english, translation)
         return redirect(url_for("words", added="1"))
 
     return render_template("add_word.html")
@@ -73,4 +81,5 @@ def access_denied():
 
 
 if __name__ == "__main__":
+    init_db()
     app.run(host="0.0.0.0", port=8080)
