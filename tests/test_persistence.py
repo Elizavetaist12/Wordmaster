@@ -30,7 +30,10 @@ def post_word(english, translation):
 
 def main():
     assert "Словарь пока пуст" in wait_for_app()
-    assert "0.0.3" in get("/")
+    assert "0.0.4" in get("/")
+    assert "bootstrap.min.css" in get("/")
+    assert "Bootstrap" in get("/static/vendor/bootstrap/bootstrap.min.css")
+    assert "Сохранить слово" in get("/words/new")
     assert "Словарь пока пуст" in get("/words")
     try:
         post_word("", "яблоко")

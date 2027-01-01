@@ -40,7 +40,9 @@ def save_word(english, translation):
 
 @app.get("/")
 def index():
-    return render_template("index.html", version="0.0.3")
+    with connect_db() as conn:
+        total = conn.execute("SELECT COUNT(*) AS total FROM words").fetchone()["total"]
+    return render_template("index.html", version="0.0.4", total=total)
 
 
 @app.get("/words")

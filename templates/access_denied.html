@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Отказ — WordMaster{% endblock %}
+{% block title %}Не удалось сохранить слово — WordMaster{% endblock %}
 {% block content %}
-<section class="denied-card">
-  <div class="error-mark">!</div>
-  <p class="eyebrow">Операция отклонена</p>
-  <h1>Не удалось сохранить слово</h1>
-  <p class="lead">{{ reason }}</p>
-  <p>Чтобы добавить запись, вернитесь к форме и заполните оба поля.</p>
-  <div class="actions">
-    <a class="button" href="{{ url_for('add_word') }}">Вернуться к форме</a>
-    <a class="button secondary" href="{{ url_for('index') }}">На главную</a>
+<section class="card error-card">
+  <div class="card-body">
+    <div class="error-icon" aria-hidden="true">!</div>
+    <h1 class="h2 mt-4">Не удалось сохранить слово</h1>
+    <div class="alert alert-danger mt-3" role="alert">{{ reason }}</div>
+    <p class="text-secondary">Запись не добавлена. Вернись к форме, чтобы исправить данные и попробовать снова.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-primary" href="{{ url_for('add_word') }}">Вернуться к форме</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('words') }}">Мой словарь</a>
+    </div>
   </div>
 </section>
 {% endblock %}

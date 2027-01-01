@@ -1,17 +1,28 @@
 {% extends "base.html" %}
 {% block title %}Добавить слово — WordMaster{% endblock %}
 {% block content %}
-<div class="form-card">
-  <p class="eyebrow">Новая запись</p>
-  <h1>Добавить слово</h1>
-  <p class="lead">Введите английское слово и его перевод на русский язык.</p>
-  <form method="post" action="{{ url_for('add_word') }}">
-    <label for="english">Английское слово</label>
-    <input id="english" name="english" type="text" placeholder="Например, apple" required maxlength="100">
-    <label for="translation">Русский перевод</label>
-    <input id="translation" name="translation" type="text" placeholder="Например, яблоко" required maxlength="200">
-    <button class="button" type="submit">Сохранить слово</button>
-  </form>
-  <p class="hint">Оба поля обязательны для заполнения.</p>
-</div>
+<a class="back-link d-inline-block mb-3" href="{{ url_for('words') }}">← Мой словарь</a>
+<h1 class="page-title">Добавить слово</h1>
+<p class="page-subtitle mb-4">Заполни два поля, чтобы сохранить запись в словаре.</p>
+<section class="card form-panel">
+  <div class="card-body">
+    <form method="post" action="{{ url_for('add_word') }}" novalidate>
+      <div class="mb-4">
+        <label class="form-label fw-semibold" for="english">Английское слово <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" id="english" name="english" type="text" placeholder="Например, apple" required maxlength="100" aria-describedby="english-help">
+        <div id="english-help" class="form-text">До 100 символов</div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold" for="translation">Русский перевод <span class="text-danger">*</span></label>
+        <input class="form-control form-control-lg" id="translation" name="translation" type="text" placeholder="Например, яблоко" required maxlength="200" aria-describedby="translation-help">
+        <div id="translation-help" class="form-text">До 200 символов</div>
+      </div>
+      <div class="form-text mb-4">* Обязательные поля</div>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary px-4" type="submit">Сохранить слово</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('words') }}">Отмена</a>
+      </div>
+    </form>
+  </div>
+</section>
 {% endblock %}
