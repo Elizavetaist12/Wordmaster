@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WordMaster{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <a class="brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+        <span class="brand-icon" aria-hidden="true">W</span><span>WordMaster</span>
+      </a>
+      <nav class="nav nav-pills flex-md-column gap-1" aria-label="Основная навигация">
+        <a class="nav-link {{ 'active' if request.endpoint == 'index' else '' }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %} href="{{ url_for('index') }}">Главная</a>
+        <a class="nav-link {{ 'active' if request.endpoint == 'words' else '' }}" {% if request.endpoint == 'words' %}aria-current="page"{% endif %} href="{{ url_for('words') }}">Мой словарь</a>
+        <a class="nav-link {{ 'active' if request.endpoint in ['add_word', 'access_denied'] else '' }}" {% if request.endpoint == 'add_word' %}aria-current="page"{% endif %} href="{{ url_for('add_word') }}">Добавить слово</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="version">Версия 0.0.4</span>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <span class="small text-secondary">Английский → Русский</span>
+        <a class="btn btn-primary btn-sm px-3" href="{{ url_for('add_word') }}"><span aria-hidden="true">＋</span> Добавить слово</a>
+      </header>
+      <main class="content" id="main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>
