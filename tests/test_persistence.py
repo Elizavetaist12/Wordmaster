@@ -17,7 +17,7 @@ def wait_for_app():
     for _ in range(90):
         try:
             return get("/words")
-        except (URLError, TimeoutError):
+        except (URLError, OSError):
             time.sleep(1)
     raise RuntimeError("Application did not become ready")
 
