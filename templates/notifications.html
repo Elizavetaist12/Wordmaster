@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Уведомления — WordMaster{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="page-title">Уведомления</h1>
+    <p class="page-subtitle">Непрочитанных: <strong id="unread-count">{{ unread }}</strong></p>
+  </div>
+</div>
+{% if items %}
+<div class="d-grid gap-3">
+  {% for item in items %}
+  <article class="card" data-notification-id="{{ item.id }}">
+    <div class="card-body p-4 d-flex flex-wrap align-items-start gap-3">
+      <div class="feature-icon mint" aria-hidden="true">✓</div>
+      <div class="flex-grow-1" style="min-width:0;overflow-wrap:anywhere">
+        <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+          <h2 class="h5 mb-0">Слово добавлено в словарь</h2>
+          {% if item.is_read %}<span class="badge text-bg-light border">Прочитано</span>{% else %}<span class="badge text-bg-primary">Новое</span>{% endif %}
+        </div>
+        <p class="mb-2">В словарь добавлено слово <strong class="word-text">{{ item.english }}</strong> — {{ item.translation }}.</p>
+        <p class="text-secondary small mb-0">Запись № {{ item.word_id }} · {{ item.created_at }} UTC</p>
+      </div>
+      {% if not item.is_read %}
+      <form method="post" action="{{ url_for('read_notification', notification_id=item.id) }}">
+        <button class="btn btn-outline-primary btn-sm" type="submit">Отметить прочитанным</button>
+      </form>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<section class="card empty-card text-center">
+  <div class="card-body">
+    <div class="empty-illustration mx-auto" aria-hidden="true">✓</div>
+    <h2 class="h4 mt-4">Уведомлений пока нет</h2>
+    <p class="text-secondary mb-4">Здесь появятся уведомления о новых словах в словаре.</p>
+    <a class="btn btn-primary px-4" href="{{ url_for('add_word') }}">Добавить слово</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

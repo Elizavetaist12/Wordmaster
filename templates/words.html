@@ -9,7 +9,7 @@
   <a class="btn btn-primary" href="{{ url_for('add_word') }}"><span aria-hidden="true">＋</span> Добавить слово</a>
 </div>
 {% if request.args.get('added') == '1' %}
-  <div class="alert alert-success d-flex gap-2 align-items-center" role="status"><span aria-hidden="true">✓</span> Слово успешно добавлено в словарь.</div>
+  <div class="alert alert-success d-flex gap-2 align-items-center" role="status"><span aria-hidden="true">✓</span> <span>Слово успешно добавлено в словарь. <a class="alert-link" href="{{ url_for('notifications') }}">Уведомления</a></span></div>
 {% endif %}
 {% if words %}
 <section class="card dictionary-card overflow-hidden">

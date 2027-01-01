@@ -1,7 +1,7 @@
 name: Publish Docker image
 on:
   push:
-    branches: [lab4]
+    branches: [lab5]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,9 +19,9 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           push: true
-          tags: elizavetamishutina/wordmaster:0.0.4
+          tags: elizavetamishutina/wordmaster:0.0.5
       - name: Verify published image and persistence
         run: |
           docker logout
